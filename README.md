@@ -1,6 +1,6 @@
 # gnz-zap
 
-Marcador de placar para truco (não é um jogo de cartas), sem propagandas. Melhor de 3, 5, 7 ou modo livre, placar narrado e estilo digital ou de madeira. Feito só com HTML, CSS e JavaScript, sem etapa de build. Os dados ficam no próprio aparelho (`localStorage`).
+Marcador de placar para truco (não é um jogo de cartas), sem propagandas. Melhor de 3, 5, 7 ou modo livre, quatro temas e estilo digital ou de madeira. Feito só com HTML, CSS e JavaScript, sem etapa de build. Os dados ficam no próprio aparelho (`localStorage`).
 
 ## Arquivos
 
@@ -9,6 +9,7 @@ Marcador de placar para truco (não é um jogo de cartas), sem propagandas. Melh
 - `js/app.js`: funcionamento do app
 - `sw.js`: service worker (abre o app sem internet)
 - `manifest.webmanifest` e `icons/`: instalação como PWA
+- `fonts/`: fontes guardadas junto do app, para funcionar sem internet
 
 ## Rodar no computador
 

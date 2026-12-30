@@ -1,5 +1,5 @@
 /* gnz-zap: service worker. Guarda o app no aparelho para abrir sem internet. */
-const VERSION = 'gnz-zap-v5';
+const VERSION = 'gnz-zap-v6';
 const CORE = [
   './',
   './index.html',
@@ -11,7 +11,16 @@ const CORE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './icons/favicon-64.png',
+  './fonts/barlow-400-latin.woff2',
+  './fonts/barlow-500-latin.woff2',
+  './fonts/barlow-600-latin.woff2',
+  './fonts/barlow-condensed-600-latin.woff2',
+  './fonts/barlow-condensed-700-latin.woff2',
+  './fonts/barlow-condensed-800-latin.woff2',
+  './fonts/fredoka-700-latin.woff2',
+  './fonts/playfair-display-800-latin.woff2'
 ];
 
 self.addEventListener('install', (e) => {
@@ -32,15 +41,14 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
-  const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (!sameOrigin && !fonts) return;
+  if (!sameOrigin) return;
 
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: true });
       const network = fetch(req)
         .then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+          if (res && res.ok) cache.put(req, res.clone());
           return res;
         })
         .catch(() => null);
