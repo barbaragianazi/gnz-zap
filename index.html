@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>gnz-zap</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f3d2e">
+<meta name="theme-color" content="#121314">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="gnz-zap">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Fredoka:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,25 +22,30 @@
 </div>
 <div id="app">
   <header id="top">
-    <div class="brand"><img class="logo" src="icons/icon-192.png" alt="" width="34" height="34"><div><img class="wordmark" id="wordmark" src="icons/logo-gnz-zap-off-white.svg" alt="gnz-zap" width="100" height="22"><small id="modeLabel"></small></div></div>
-    <div class="hbtns"><button class="ghost" data-a="focus">◎ Foco</button><button class="ghost" data-a="settings" aria-label="Ajustes">⚙</button></div>
+    <div class="brand"><img class="logo" src="icons/icon-192.png" alt="" width="36" height="36"><div class="btxt"><h1><img class="wordmark" id="wordmark" src="icons/logo-gnz-zap-off-white.svg" alt="gnz-zap" width="100" height="22"></h1><small id="modeLabel"></small></div></div>
+    <div class="hbtns">
+      <button class="ghost full" data-a="focus" aria-label="Tela cheia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Tela cheia</span></button>
+      <button class="ghost sq" data-a="settings" aria-label="Ajustes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+    </div>
   </header>
   <div id="gameInd"></div>
   <main id="board"></main>
   <div id="banner" hidden></div>
-  <nav id="bar">
-    <button data-a="undo"><i>↶</i>Desfazer</button>
-    <button data-a="say"><i>🔊</i>Falar</button>
-    <button data-a="hist"><i>≡</i>Histórico</button>
-    <button data-a="draw"><i>⇄</i>Sorteio</button>
-    <button data-a="setup"><i>＋</i>Nova série</button>
+  <nav id="bar" aria-label="Ações do jogo">
+    <button data-a="menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Mais</span></button>
+    <button data-a="hist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Histórico</span></button>
+    <button id="undoBtn" data-a="undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h10a5 5 0 0 1 0 10h-2"/></svg><span><b>Desfazer</b><small id="lastMove"></small></span></button>
   </nav>
+  <div id="focusbar" hidden>
+    <button id="lockBtn" data-a="lock" aria-pressed="false">Travar toques</button>
+    <button data-a="focus">Sair da tela cheia</button>
+  </div>
 </div>
 <div id="radial" hidden></div>
-<div id="ov" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
-<div id="toast" role="status"></div>
-<canvas id="fx"></canvas>
-<button id="exitFocus" data-a="focus" hidden>Sair do foco</button>
+<dialog id="sheet" aria-labelledby="sh-title"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<canvas id="fx" popover="manual" aria-hidden="true"></canvas>
 
 <script src="js/app.js"></script>
 </body>
