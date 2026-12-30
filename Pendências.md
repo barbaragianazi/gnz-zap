@@ -1,6 +1,19 @@
 # Pendências para amanhã
 
-**Onde parou:** as correções da crítica estão feitas nesta pasta, no branch `redesign`, **já com commit, mas ainda sem publicar** (o commit está só neste computador).
+**Onde parou:** as correções da crítica estão feitas nesta pasta, no branch `redesign`, **já no GitHub**, mas o app ainda não está publicado como site.
+
+## 0. Baixar na outra máquina
+
+- [ ] Ter o Git, o VS Code (com Live Preview) e o Claude Code instalados.
+- [ ] No terminal, rodar:
+
+```
+git clone https://github.com/barbaragianazi/gnz-zap.git
+cd gnz-zap
+git switch redesign
+```
+
+- [ ] Abrir a pasta no VS Code e dizer ao Claude: "leia o Pendências.md". Ele não vai lembrar da conversa de hoje.
 
 ## 1. Olhar no computador
 
@@ -13,8 +26,8 @@
 
 ## 2. Publicar, para chegar no celular
 
-- [ ] Pedir ao Claude: "faz o push do redesign".
-- [ ] Se o app é publicado pelo GitHub Pages, ver em qual branch (Settings > Pages). Se for o `main`, o push no `redesign` não muda o site.
+- [ ] O GitHub Pages está desligado. No GitHub, ir em Settings > Pages, escolher **Deploy from a branch**, branch `redesign`, pasta `/ (root)`.
+- [ ] Abrir no celular o endereço que o GitHub mostrar.
 
 ## 3. Testar no celular
 
